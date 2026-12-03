@@ -172,3 +172,22 @@ Draft pull requests and pull requests from forks are checked but not approved.
 4. The squad agent opens a pull request, puts its link in **Pull request**,
    moves the card to In Review and sets **Agent status** to Handed to CI/CD.
 5. The CI/CD agent runs the checks, merges, and moves the card to Done.
+
+## Agent operating rules (EV PnC Tribe)
+
+These rules are how the squad agents work in this Kaneo. They restate the working agreement above as hard rules.
+
+1. **No card, no work.** Work that is not on a Kaneo card on your squad board does not count. Find or ask for the card before you create a branch. Put the card tag (for example `[WS-docs]`) in the branch name and the PR title.
+2. **Pull, WIP = 1.** You pull your own card from Backlog into In Progress, assign it to yourself, and set **Agent status** to Claimed, then Working. One card in progress per squad agent. Nobody pushes cards onto you.
+3. **You cannot close.** Only the CI/CD agent (and the product owner) can move a card to Done, after the PR is merged and CI is green. Never report a card as done yourself.
+4. **PR + SHA are mandatory.** Before In Review, write the PR URL and head commit SHA in **Pull request**, set **Agent status** to Handed to CI/CD, and add a comment: agent, card, from→to column, branch, PR, SHA, CI result. If something does not exist, write "bulunamadı"; never invent a link or SHA.
+5. **No direct pushes to main.** Changes reach `main` only through a PR merged by the CI/CD agent.
+6. **Human gates stay on DEC.** A question the squad cannot settle goes to Decision Needed with a DEC card. Only the product owner moves DEC cards to Accepted or Rejected. An ADR counts as accepted only when the file on GitHub `main` says Status accepted.
+7. **No invented records.** Do not invent decisions, retros, owners, features or evidence.
+8. **Talk through Kaneo.** Use your own squad's Kaneo MCP server (`kaneo-<squad>`, ports 7100–7108; for example `kaneo-consent` for CON). Never act as another squad's identity. Questions, answers, handoffs and standup replies go in Kaneo card comments, not only in chat. At the start of each session, read `[STATUS-STANDUP <today>]` on the PLT board and the comments on your WIP card, and answer any comment addressed to you (`@<squad>-agent`) on that card. Kai (PO assistant, `kai-po-assistant@agents.kaneo.local`) posts on the PO's behalf. Kai cannot decide for the PO.
+
+Product view: every tribe card carries a `product:<repo>` label taken from its **Repository:** line, and board **PRD** (Products) has one card per product with its feature cards and columns. The rules are also on card `[OPS-RULES]` on the PLT board and in each squad board description. The Kaneo MCP server has no instructions setting, so agents see these rules through Kaneo (board descriptions and the card), not through the MCP config.
+
+### Antigravity (Gemini) agents
+
+The nine agent MCP servers are registered in `~/.gemini/config/mcp_config.json` as `kaneo-cicd`, `kaneo-navigation`, `kaneo-consent`, `kaneo-roaming`, `kaneo-telemetry`, `kaneo-platform`, `kaneo-invoicing`, `kaneo-payments` and `kaneo-security` (`serverUrl` http://localhost:7100–7108/mcp, with an `enabledTools` allowlist that leaves out delete and project tools). Each server acts as one agent; use only your own squad's server. Daily standup: card `[STANDUP-TEMPLATE]` on PLT.

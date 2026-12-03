@@ -208,6 +208,14 @@ function mcpCompose(agents) {
       `      - "127.0.0.1:${agent.mcpPort}:3100"`,
       "    depends_on: [kaneo]",
       "    restart: unless-stopped",
+      // The image's own healthcheck probes Kaneo on :5173, which does not run
+      // in an MCP container. Probe the MCP server's /health on :3100 instead.
+      "    healthcheck:",
+      '      test: ["CMD-SHELL", "wget -Y off --no-verbose --tries=1 --spider http://127.0.0.1:3100/health || exit 1"]',
+      "      interval: 30s",
+      "      timeout: 5s",
+      "      start_period: 20s",
+      "      retries: 3",
     );
   }
   return `${lines.join("\n")}\n`;
